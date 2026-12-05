@@ -190,6 +190,66 @@ Test memakai SQLite (`testing.ini`) dan membuat tabel lewat migrasi Alembic, seh
 database PostgreSQL development tidak tersentuh. Cakupan: model & relasi, CRUD Authors,
 CRUD Books, validasi Marshmallow, SKU/ISBN/email duplikat, soft delete, dan aturan 409.
 
-## Frontend React (Bonus)
+## Frontend React
 
-Tidak dikerjakan.
+Frontend untuk mengelola data penulis dan buku dibuat dengan **React 19**,
+**Vite**, **React Router**, dan **Tailwind CSS v4**. Aplikasi menggunakan
+Fetch API untuk berkomunikasi dengan backend di `http://localhost:6543/api/v1`.
+
+### Fitur
+
+- Melihat daftar, detail, dan formulir tambah/edit untuk penulis maupun buku.
+- Menghapus penulis dan buku, dengan pesan kesalahan dari API ditampilkan ke pengguna.
+- Melihat daftar buku dari halaman detail penulis dan memfilter buku berdasarkan penulis.
+- Memilih penulis dari dropdown saat menambah atau mengedit buku.
+- Memvalidasi input form dan menampilkan pesan validasi API, termasuk konflik HTTP 409.
+
+### Tampilan
+
+Halaman Books menampilkan daftar buku beserta penulis, ISBN, harga, stok, dan aksi
+edit/hapus. Pengguna juga dapat memfilter buku berdasarkan penulis atau menambahkan
+buku baru.
+
+![Halaman Books pada frontend Library Management](screenshots/frontend-books.png)
+
+### Struktur Frontend
+
+```text
+frontend/
+├── package.json
+├── vite.config.js
+└── src/
+    ├── api/libraryApi.js
+    ├── components/
+    │   ├── author/  AuthorItem.jsx, AuthorList.jsx
+    │   └── book/    BookItem.jsx, BookList.jsx
+    ├── pages/
+    │   ├── AuthorListPage.jsx, AuthorDetailPage.jsx, AuthorFormPage.jsx
+    │   └── BookListPage.jsx, BookDetailPage.jsx, BookFormPage.jsx
+    ├── App.jsx
+    └── index.css
+```
+
+### Menjalankan Frontend
+
+Jalankan backend terlebih dahulu dari direktori proyek:
+
+```bash
+pserve development.ini
+```
+
+Di terminal lain, jalankan frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Buka URL yang ditampilkan Vite (default: `http://localhost:5173`). Pemeriksaan
+kode dan build produksi dapat dijalankan dari direktori `frontend`:
+
+```bash
+npm run lint
+npm run build
+```
