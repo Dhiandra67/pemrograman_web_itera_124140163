@@ -51,6 +51,60 @@ authors (1) ────────< (N) books
 | PUT | `/api/v1/books/{id}` | Update parsial buku | 200 / 400 / 404 |
 | DELETE | `/api/v1/books/{id}` | Soft delete buku | 204 / 404 |
 
+## Dokumentasi CRUD
+
+Pengujian dilakukan melalui PowerShell ke server lokal `http://localhost:6543`.
+Alur berikut mendokumentasikan operasi pada penulis **Pramoedya Ananta Toer**
+dan buku **Bumi Manusia**.
+
+### Create — menambahkan penulis dan buku
+
+Penulis dibuat melalui `POST /api/v1/authors` dengan nama, email, dan bio.
+Respons mengembalikan data penulis baru dengan `id: 3`.
+
+![POST penulis Pramoedya Ananta Toer](screenshots/crud/01-create-author.png)
+
+Buku kemudian dibuat melalui `POST /api/v1/books`, dengan `author_id` penulis
+tersebut. Respons menunjukkan buku **Bumi Manusia** berhasil dibuat dengan
+`id: 4`, harga `120000`, stok `5`, dan tahun terbit `1980`.
+
+![POST buku Bumi Manusia](screenshots/crud/03-create-book.png)
+
+### Read — mengambil detail dan memfilter buku
+
+`GET /api/v1/authors/3` menampilkan detail penulis. Pada saat pertama dibaca,
+daftar bukunya masih kosong.
+
+![GET detail penulis](screenshots/crud/02-read-author.png)
+
+Setelah buku dibuat, `GET /api/v1/books?author_id=3` menampilkan buku yang
+dimiliki penulis tersebut, termasuk relasi penulisnya.
+
+![GET daftar buku berdasarkan author_id](screenshots/crud/05-read-books-by-author.png)
+
+### Update — mengubah harga dan stok buku
+
+`PUT /api/v1/books/4` digunakan untuk memperbarui harga menjadi `99000` dan
+stok menjadi `20`. Field lain, seperti judul dan ISBN, tetap sama.
+
+![PUT untuk memperbarui harga dan stok buku](screenshots/crud/04-update-book.png)
+
+### Delete — menghapus buku dan penulis
+
+Penulis yang masih memiliki buku aktif tidak dapat dihapus. Percobaan
+`DELETE /api/v1/authors/3` mengembalikan pesan
+`Cannot delete author who still has active books` (HTTP 409 Conflict).
+
+![DELETE penulis ditolak karena masih memiliki buku aktif](screenshots/crud/06-delete-author-blocked.png)
+
+Setelah buku dihapus melalui `DELETE /api/v1/books/4`, penulis dapat dihapus
+melalui `DELETE /api/v1/authors/3`. Penghapusan menggunakan soft delete;
+permintaan detail berikutnya tidak lagi menemukan penulis tersebut (HTTP 404).
+
+![DELETE buku dan penulis](screenshots/crud/07-delete-book-and-author.png)
+
+![GET penulis setelah dihapus menghasilkan Author not found](screenshots/crud/08-read-deleted-author.png)
+
 ## Struktur Proyek
 
 ```
